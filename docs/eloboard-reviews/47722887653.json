@@ -1,0 +1,460 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "409a9719f9ba9056bb07e99cd980e2b0703dffe69e797e65f8f8255aeb32addd",
+  "dbSha256": "413c315e08b5054efac9652014d48cc26d00ca97bdeba80cd288b40c76a86247",
+  "proposalSha256": "826763cbfc0bc6e7fac28f6f9e5ab09ba50d19a8f1b87226723be2604c8253c3",
+  "resultSha256": "1198379d4ff789988c514e7875d833ce74d312077b2cc40f08428bef64562a0b",
+  "approved": [
+    "100:tier",
+    "10:tier",
+    "130:tier",
+    "145:tier",
+    "147:tier",
+    "191:add",
+    "1:tier",
+    "30:tier",
+    "459:add",
+    "4:tier",
+    "573:tier",
+    "6230:add",
+    "625:add",
+    "6611:tier",
+    "6617:add",
+    "6618:add",
+    "6619:add",
+    "661:tier",
+    "6628:add",
+    "6629:add",
+    "6630:add",
+    "6631:add",
+    "663:tier",
+    "697:tier",
+    "699:add",
+    "716:tier",
+    "799:tier",
+    "88:tier"
+  ],
+  "operations": [
+    {
+      "index": 1,
+      "eloId": 100,
+      "key": "100:tier",
+      "before": {
+        "tier": "갓",
+        "tierLabel": "갓"
+      },
+      "after": {
+        "tier": "킹",
+        "tierLabel": "킹"
+      }
+    },
+    {
+      "index": 3,
+      "eloId": 10,
+      "key": "10:tier",
+      "before": {
+        "tier": "갓",
+        "tierLabel": "갓"
+      },
+      "after": {
+        "tier": "킹",
+        "tierLabel": "킹"
+      }
+    },
+    {
+      "index": 13,
+      "eloId": 4,
+      "key": "4:tier",
+      "before": {
+        "tier": "갓",
+        "tierLabel": "갓"
+      },
+      "after": {
+        "tier": "킹",
+        "tierLabel": "킹"
+      }
+    },
+    {
+      "index": 49,
+      "eloId": 30,
+      "key": "30:tier",
+      "before": {
+        "tier": "잭",
+        "tierLabel": "잭"
+      },
+      "after": {
+        "tier": "킹",
+        "tierLabel": "킹"
+      }
+    },
+    {
+      "index": 65,
+      "eloId": 130,
+      "key": "130:tier",
+      "before": {
+        "tier": "잭",
+        "tierLabel": "잭"
+      },
+      "after": {
+        "tier": "킹",
+        "tierLabel": "킹"
+      }
+    },
+    {
+      "index": 42,
+      "eloId": 145,
+      "key": "145:tier",
+      "before": {
+        "tier": "킹",
+        "tierLabel": "킹"
+      },
+      "after": {
+        "tier": "잭",
+        "tierLabel": "잭"
+      }
+    },
+    {
+      "index": 35,
+      "eloId": 1,
+      "key": "1:tier",
+      "before": {
+        "tier": "킹",
+        "tierLabel": "킹"
+      },
+      "after": {
+        "tier": "잭",
+        "tierLabel": "잭"
+      }
+    },
+    {
+      "index": null,
+      "eloId": 6629,
+      "key": "6629:add",
+      "before": null,
+      "after": {
+        "name": "김도우",
+        "tier": "잭",
+        "tierLabel": "잭",
+        "race": "T",
+        "aliases": [],
+        "active": true,
+        "eloId": 6629,
+        "soopId": "qkdlehdn",
+        "thumbUrl": ""
+      }
+    },
+    {
+      "index": 50,
+      "eloId": 88,
+      "key": "88:tier",
+      "before": {
+        "tier": "잭",
+        "tierLabel": "잭"
+      },
+      "after": {
+        "tier": "조커",
+        "tierLabel": "조커"
+      }
+    },
+    {
+      "index": null,
+      "eloId": 6628,
+      "key": "6628:add",
+      "before": null,
+      "after": {
+        "name": "박진혁",
+        "tier": "조커",
+        "tierLabel": "조커",
+        "race": "Z",
+        "aliases": [],
+        "active": true,
+        "eloId": 6628,
+        "soopId": "samsungarman",
+        "thumbUrl": ""
+      }
+    },
+    {
+      "index": 92,
+      "eloId": 147,
+      "key": "147:tier",
+      "before": {
+        "tier": "조커",
+        "tierLabel": "조커"
+      },
+      "after": {
+        "tier": "스페이드",
+        "tierLabel": "스페이드"
+      }
+    },
+    {
+      "index": null,
+      "eloId": 6230,
+      "key": "6230:add",
+      "before": null,
+      "after": {
+        "name": "따냥잉",
+        "tier": "1티어",
+        "tierLabel": "1티어",
+        "race": "T",
+        "aliases": [],
+        "active": true,
+        "eloId": 6230,
+        "soopId": "",
+        "thumbUrl": ""
+      }
+    },
+    {
+      "index": null,
+      "eloId": 191,
+      "key": "191:add",
+      "before": null,
+      "after": {
+        "name": "상어녀",
+        "tier": "3티어",
+        "tierLabel": "3티어",
+        "race": "Z",
+        "aliases": [],
+        "active": true,
+        "eloId": 191,
+        "soopId": "",
+        "thumbUrl": ""
+      }
+    },
+    {
+      "index": 202,
+      "eloId": 663,
+      "key": "663:tier",
+      "before": {
+        "tier": "4티어",
+        "tierLabel": "4티어"
+      },
+      "after": {
+        "tier": "3티어",
+        "tierLabel": "3티어"
+      }
+    },
+    {
+      "index": 215,
+      "eloId": 573,
+      "key": "573:tier",
+      "before": {
+        "tier": "5티어",
+        "tierLabel": "5티어"
+      },
+      "after": {
+        "tier": "4티어",
+        "tierLabel": "4티어"
+      }
+    },
+    {
+      "index": 212,
+      "eloId": 697,
+      "key": "697:tier",
+      "before": {
+        "tier": "5티어",
+        "tierLabel": "5티어"
+      },
+      "after": {
+        "tier": "4티어",
+        "tierLabel": "4티어"
+      }
+    },
+    {
+      "index": null,
+      "eloId": 459,
+      "key": "459:add",
+      "before": null,
+      "after": {
+        "name": "단양",
+        "tier": "5티어",
+        "tierLabel": "5티어",
+        "race": "Z",
+        "aliases": [],
+        "active": true,
+        "eloId": 459,
+        "soopId": "",
+        "thumbUrl": ""
+      }
+    },
+    {
+      "index": 240,
+      "eloId": 661,
+      "key": "661:tier",
+      "before": {
+        "tier": "6티어",
+        "tierLabel": "6티어"
+      },
+      "after": {
+        "tier": "5티어",
+        "tierLabel": "5티어"
+      }
+    },
+    {
+      "index": 259,
+      "eloId": 799,
+      "key": "799:tier",
+      "before": {
+        "tier": "6티어",
+        "tierLabel": "6티어"
+      },
+      "after": {
+        "tier": "5티어",
+        "tierLabel": "5티어"
+      }
+    },
+    {
+      "index": 237,
+      "eloId": 716,
+      "key": "716:tier",
+      "before": {
+        "tier": "6티어",
+        "tierLabel": "6티어"
+      },
+      "after": {
+        "tier": "5티어",
+        "tierLabel": "5티어"
+      }
+    },
+    {
+      "index": null,
+      "eloId": 699,
+      "key": "699:add",
+      "before": null,
+      "after": {
+        "name": "엄보리",
+        "tier": "6티어",
+        "tierLabel": "6티어",
+        "race": "P",
+        "aliases": [],
+        "active": true,
+        "eloId": 699,
+        "soopId": "",
+        "thumbUrl": ""
+      }
+    },
+    {
+      "index": null,
+      "eloId": 625,
+      "key": "625:add",
+      "before": null,
+      "after": {
+        "name": "히댕",
+        "tier": "6티어",
+        "tierLabel": "6티어",
+        "race": "Z",
+        "aliases": [],
+        "active": true,
+        "eloId": 625,
+        "soopId": "",
+        "thumbUrl": ""
+      }
+    },
+    {
+      "index": 348,
+      "eloId": 6611,
+      "key": "6611:tier",
+      "before": {
+        "tier": "유스",
+        "tierLabel": "베이비"
+      },
+      "after": {
+        "tier": "8티어",
+        "tierLabel": "8티어"
+      }
+    },
+    {
+      "index": null,
+      "eloId": 6617,
+      "key": "6617:add",
+      "before": null,
+      "after": {
+        "name": "설영욱",
+        "tier": "8티어",
+        "tierLabel": "8티어",
+        "race": "Z",
+        "aliases": [],
+        "active": true,
+        "eloId": 6617,
+        "soopId": "sulstyle00",
+        "thumbUrl": ""
+      }
+    },
+    {
+      "index": null,
+      "eloId": 6619,
+      "key": "6619:add",
+      "before": null,
+      "after": {
+        "name": "안눙이",
+        "tier": "유스",
+        "tierLabel": "베이비",
+        "race": "Z",
+        "aliases": [],
+        "active": true,
+        "eloId": 6619,
+        "soopId": "",
+        "thumbUrl": ""
+      }
+    },
+    {
+      "index": null,
+      "eloId": 6630,
+      "key": "6630:add",
+      "before": null,
+      "after": {
+        "name": "서희",
+        "tier": "유스",
+        "tierLabel": "베이비",
+        "race": "P",
+        "aliases": [],
+        "active": true,
+        "eloId": 6630,
+        "soopId": "omloa00",
+        "thumbUrl": ""
+      }
+    },
+    {
+      "index": null,
+      "eloId": 6618,
+      "key": "6618:add",
+      "before": null,
+      "after": {
+        "name": "민댕댕",
+        "tier": "유스",
+        "tierLabel": "베이비",
+        "race": "P",
+        "aliases": [],
+        "active": true,
+        "eloId": 6618,
+        "soopId": "",
+        "thumbUrl": ""
+      }
+    },
+    {
+      "index": null,
+      "eloId": 6631,
+      "key": "6631:add",
+      "before": null,
+      "after": {
+        "name": "리롤두두",
+        "tier": "유스",
+        "tierLabel": "베이비",
+        "race": "T",
+        "aliases": [],
+        "active": true,
+        "eloId": 6631,
+        "soopId": "rerolldudu",
+        "thumbUrl": ""
+      }
+    }
+  ],
+  "approvalSha256": "193eea9f19ec94f9629eac62988497b8019d1ffe9690a4d6e4c7e6b2bc25a488",
+  "runId": "47697549233",
+  "artifactId": 16006798932,
+  "artifactDigest": "sha256:6adb216512b5e0148e3204dadd91caf4b74b8c547556bc6e0716eadafe3f6259",
+  "commitSha": "86d31d02e6172084eca9af7620d49413ca498883",
+  "repository": "hanuri2000-svg/star-match-manager",
+  "actor": "hanuri2000-svg",
+  "approvedChanges": "100:tier,10:tier,4:tier,30:tier,130:tier,145:tier,1:tier,6629:add,88:tier,6628:add,147:tier,6230:add,191:add,663:tier,573:tier,697:tier,459:add,661:tier,799:tier,716:tier,699:add,625:add,6611:tier,6617:add,6619:add,6630:add,6618:add,6631:add",
+  "approvedAt": "2026-12-07T00:31:19.316Z"
+}
