@@ -3,7 +3,7 @@
   "sourceSha256": "409a9719f9ba9056bb07e99cd980e2b0703dffe69e797e65f8f8255aeb32addd",
   "dbSha256": "413c315e08b5054efac9652014d48cc26d00ca97bdeba80cd288b40c76a86247",
   "proposalSha256": "826763cbfc0bc6e7fac28f6f9e5ab09ba50d19a8f1b87226723be2604c8253c3",
-  "resultSha256": "b0f87f662c443b0efba8f57036ca8ad723b779f72c85e765c1a106b6eb75936b",
+  "resultSha256": "1198379d4ff789988c514e7875d833ce74d312077b2cc40f08428bef64562a0b",
   "approved": [
     "100:tier",
     "10:tier",
@@ -139,7 +139,7 @@
         "aliases": [],
         "active": true,
         "eloId": 6629,
-        "soopId": "",
+        "soopId": "qkdlehdn",
         "thumbUrl": ""
       }
     },
@@ -169,7 +169,7 @@
         "aliases": [],
         "active": true,
         "eloId": 6628,
-        "soopId": "",
+        "soopId": "samsungarman",
         "thumbUrl": ""
       }
     },
@@ -375,7 +375,7 @@
         "aliases": [],
         "active": true,
         "eloId": 6617,
-        "soopId": "",
+        "soopId": "sulstyle00",
         "thumbUrl": ""
       }
     },
@@ -409,7 +409,7 @@
         "aliases": [],
         "active": true,
         "eloId": 6630,
-        "soopId": "",
+        "soopId": "omloa00",
         "thumbUrl": ""
       }
     },
@@ -443,7 +443,7 @@
         "aliases": [],
         "active": true,
         "eloId": 6631,
-        "soopId": "",
+        "soopId": "rerolldudu",
         "thumbUrl": ""
       }
     }
