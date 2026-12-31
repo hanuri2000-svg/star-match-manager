@@ -3,6 +3,7 @@
   "use strict";
 
   const STORAGE_KEY = "spawnNote.records.v1";
+  const journal = global.JournalData || (typeof require === 'function' ? require('./starlog/journal-data.js') : null);
   const RACE_ORDER = ["Z", "T", "P"];
   const RACE_LABELS = { Z: "저그전", T: "테란전", P: "토스전" };
 
@@ -37,6 +38,7 @@
     const total = emptyStat();
 
     for (const record of Array.isArray(records) ? records : []) {
+      if (journal && !journal.isManualRecord(record)) continue;
       if (normalizeDate(record?.date) !== dateKey) continue;
       const race = normalizeRace(record?.race);
       const result = normalizeResult(record?.result);
@@ -52,6 +54,7 @@
   }
 
   function readRecords(storage = global.localStorage) {
+    if (journal) return journal.readRecords(storage);
     try {
       const own = storage?.getItem('my-starlog-dorang-v1');
       const current = own ?? storage?.getItem('my-starlog-spwn-note-v1');
