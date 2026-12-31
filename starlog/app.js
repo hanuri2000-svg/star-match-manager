@@ -201,3 +201,9 @@ function exportLegacyOriginal(){
  }catch(e){toast('원본 백업을 읽지 못했어요. 원본은 변경하지 않았어요.')}
 }
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));}
+// A phone editor uses the parent viewport, so its save button stays reachable.
+if(window.parent!==window){
+ new MutationObserver(()=>{
+  window.parent.postMessage({type:'dorang:journal-editor',open:document.getElementById('editor').open},location.origin);
+ }).observe(document.getElementById('editor'),{attributes:true,attributeFilter:['open']});
+}

@@ -2,6 +2,7 @@
 (function () {
   window.mountSpwnNoteNative = function (host) {
     if (!host || host.querySelector('iframe')) return;
+    document.body.classList.remove('journal-editor-active');
     const frame = document.createElement('iframe');
     frame.src = './starlog/index.html?v=3.0.0';
     frame.title = '마이 스타로그 · 스폰노트';
@@ -14,5 +15,10 @@
     });
     host.replaceChildren(frame);
   };
+  window.addEventListener('message',event=>{
+    const frame=document.querySelector('[data-spwn-native-host] iframe');
+    if(event.origin!==location.origin||!frame||event.source!==frame.contentWindow||event.data?.type!=='dorang:journal-editor'||typeof event.data.open!=='boolean')return;
+    document.body.classList.toggle('journal-editor-active',event.data.open);
+  });
   window.mountSpwnNoteNative(document.querySelector('[data-spwn-native-host]'));
 })();

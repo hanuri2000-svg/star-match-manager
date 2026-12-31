@@ -110,3 +110,9 @@ html body:not(.broadcast-only) #app .spawn-day-summary>small{display:block!impor
 html body:not(.broadcast-only) #app :is(.schedule-toolbar,.calendar,.schedule-editor)::after,html body:not(.broadcast-only) #app .schedule-toolbar h2::after,html body:not(.broadcast-only) #app .head .eyebrow::before{content:none!important;display:none!important}
 html body:not(.broadcast-only) #app .spwn-note-bar span{color:#71816a!important;font-size:12px!important}
 html body:not(.broadcast-only) #app :is(.agenda-user,.calendar-event.type-etc){background:#edf2e8!important;color:#4e6947!important}
+@media(max-width:760px){
+ html:has(body.journal-editor-active),html body.journal-editor-active{overflow:hidden!important}
+ html body.journal-editor-active:not(.broadcast-only) #app>.spwn-note-view{position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;min-height:0!important;max-height:none!important;z-index:200!important;overflow:hidden!important;background:#f2f3ef!important}
+ html body.journal-editor-active:not(.broadcast-only) #app .spwn-note-shell{height:100dvh!important;min-height:0!important;border:0!important;border-radius:0!important}
+ body.journal-editor-active .spwn-note-bar{display:none!important}
+}

@@ -129,6 +129,10 @@ async def check_viewport(browser,origin,label,width,height,touch):
         assert not [url for url in requests if '/api/elo/' in url or 'eloboard.' in url or 'api-channel.sooplive' in url],requests
         assert not errors,errors
         return {'label':label,'width':width,'height':height,'manualRecords':3,'eloRequests':0,'errors':errors}
+    except Exception:
+        await page.screenshot(path=str(OUTPUT/f'{label}-failure.png'),full_page=True)
+        print(json.dumps({'failedViewport':label,'geometry':await page.evaluate("() => {const f=document.querySelector('iframe');return {scrollY,docHeight:document.documentElement.scrollHeight,frame:f?f.getBoundingClientRect().toJSON():null,editorActive:document.body.classList.contains('journal-editor-active')}}")}),flush=True)
+        raise
     finally:
         await ctx.close()
 
