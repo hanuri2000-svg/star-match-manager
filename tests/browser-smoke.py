@@ -61,7 +61,9 @@ async def check_screen_mode(browser, origin, label, width, height):
         # on WebKit. Network-idle alone precedes that render.
         await page.wait_for_function("window.HARINA_MASTER_SYNC_STATUS?.status==='ok'")
         assert await page.locator('html').get_attribute('data-screen-mode') == 'mobile'
+        if width<=760: await page.locator('[data-workspace-panel=edit]').click()
         await page.locator('#schedule-title').fill('화면 전환 중 작성 내용')
+        await page.locator('.workspace-utilities').evaluate('(el)=>el.open=true')
         await page.locator('.screen-mode-controls [data-screen-mode="pc"]').click()
         await page.wait_for_function("matchMedia('(min-width:1200px)').matches")
         assert await page.locator('#schedule-title').input_value() == '화면 전환 중 작성 내용'
@@ -99,6 +101,7 @@ async def check_screen_mode(browser, origin, label, width, height):
         await tap_visual(page.locator('.screen-mode-return'), scroll=False)
         await page.wait_for_function("document.documentElement.dataset.screenMode==='mobile'")
         assert await page.locator('#schedule-title').input_value() == '화면 전환 중 작성 내용'
+        await page.locator('.workspace-utilities').evaluate('(el)=>el.open=true')
         await page.locator('.screen-mode-controls [data-screen-mode="pc"]').click()
         await page.reload(wait_until='networkidle')
         await page.wait_for_function("window.HARINA_MASTER_SYNC_STATUS?.status==='ok'")

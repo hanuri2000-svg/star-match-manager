@@ -48,19 +48,28 @@ async def check_viewport(browser,origin,label,width,height,touch):
         assert await page.locator('[data-tab="tier"],[data-tab="tiers"],[data-starlog-tier]').count()==0
         assert await page.locator('script[src*="tier-board"],link[href*="tier-board"],script[src*="elo-public"]').count()==0
         assert await page.locator('.workspace-overview article').count()==3
-        assert '2경기' in await page.locator('.workspace-overview article').nth(0).inner_text()
+        assert '2경기' in await page.locator('.workspace-overview article').nth(0).text_content()
         assert '2' in await page.locator('.workspace-overview article').nth(1).inner_text()
         day=page.locator('[data-date="2026-12-31"][data-act="schedule-date"]')
         assert '2전 1승 1패' in await day.inner_text()
         assert '자동 상대' not in await page.locator('.schedule-view').inner_text()
+        fit=await page.evaluate('''() => ({height:innerHeight,doc:document.documentElement.scrollHeight,backup:document.querySelector('.backup-details').getBoundingClientRect().bottom,calendar:document.querySelector('.calendar').getBoundingClientRect().bottom})''')
+        assert fit['doc']<=fit['height']+1,fit
+        assert fit['backup']<=fit['height']+1 and fit['calendar']<=fit['height']+1,fit
+        bounds=await page.locator('.calendar-day').last.evaluate('(el)=>({bottom:el.getBoundingClientRect().bottom,limit:el.closest(".calendar").getBoundingClientRect().bottom})')
+        assert bounds['bottom']<=bounds['limit']+1,bounds
+        if width<=760: await page.locator('[data-workspace-panel=edit]').click()
         size=await page.evaluate('''() => {const h=document.querySelector('#app>.head').getBoundingClientRect();return {w:innerWidth,scroll:document.documentElement.scrollWidth,headTop:h.top,left:h.left,right:h.right}}''')
         assert size['scroll']<=size['w']+1,size
         assert size['left']>=-1 and size['right']<=size['w']+1,size
         assert size['headTop']>=0,size
+        header_height=await page.locator('#app>.head').evaluate('(el)=>el.getBoundingClientRect().height')
+        assert header_height<=55,header_height
         assert await page.locator('#schedule-title').is_visible()
         await page.locator('#schedule-title').fill('입력 중인 일정 유지')
         await page.evaluate("window.dispatchEvent(new Event('dorang:schedule-play-updated'))")
         assert await page.locator('#schedule-title').input_value()=='입력 중인 일정 유지'
+        if width<=760: await page.locator('[data-workspace-panel=detail]').click()
         label_heights=await page.locator('.spawn-race-card span').evaluate_all('nodes=>nodes.map(node=>node.getBoundingClientRect().height)')
         assert all(height<30 for height in label_heights),label_heights
         race_colors=await page.locator('.spawn-race-card').evaluate_all("nodes=>nodes.map(n=>({text:getComputedStyle(n.querySelector('b')).color,background:getComputedStyle(n).backgroundColor}))")
@@ -72,6 +81,9 @@ async def check_viewport(browser,origin,label,width,height,touch):
         for colors in race_colors:
             light,dark=sorted([luminance(colors['text']),luminance(colors['background'])],reverse=True)
             assert (light+.05)/(dark+.05)>=4.5,colors
+        if width<=760:
+            await page.screenshot(path=str(OUTPUT/f'{label}-detail.png'),full_page=True)
+            await page.locator('[data-workspace-panel=calendar]').click()
         await page.screenshot(path=str(OUTPUT/f'{label}-schedule.png'),full_page=True)
         await page.locator('[data-journal-new]').click()
         frame=page.frame_locator('[data-spwn-native-host] iframe')
@@ -93,6 +105,12 @@ async def check_viewport(browser,origin,label,width,height,touch):
         assert await frame.locator('.metrics .metric').count()==4
         assert '3경기' in await frame.locator('.metrics .metric').first.inner_text()
         assert await frame.locator('.race-summary-card').count()==3
+        race_fit=await frame.locator('.race-summary-card').last.evaluate('(el)=>({bottom:el.getBoundingClientRect().bottom,limit:el.closest(".race-summary").getBoundingClientRect().bottom})')
+        assert race_fit['bottom']<=race_fit['limit']+1,race_fit
+        journal_fit=await frame.locator('html').evaluate('(el)=>({height:innerHeight,doc:el.scrollHeight})')
+        assert journal_fit['doc']<=journal_fit['height']+1,journal_fit
+        journal_bottom=await frame.locator('.home-statistics').evaluate('(el)=>el.getBoundingClientRect().bottom')
+        assert journal_bottom<=journal_fit['height']+1,(journal_fit,journal_bottom)
         await page.screenshot(path=str(OUTPUT/f'{label}-journal.png'),full_page=True)
         await page.locator('[data-tab="schedule"]').click()
         assert '3전 2승 1패' in await page.locator('[data-date="2026-12-31"][data-act="schedule-date"]').inner_text()
