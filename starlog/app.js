@@ -1,6 +1,6 @@
 'use strict';
 if(typeof window==='object'&&window.parent!==window&&typeof document==='object')document.documentElement.classList.add('journal-embedded');
-const APP_VERSION='3.0.0';
+const APP_VERSION='3.0.1';
 const KEY='my-starlog-dorang-v1', DRAFT='my-starlog-dorang-draft';
 const SHARED_KEY='my-starlog-spwn-note-v1', SHARED_DRAFT='my-starlog-spwn-note-draft';
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

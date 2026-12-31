@@ -1,5 +1,5 @@
 // Only this app's exact assets are cached. Other GitHub Pages applications are untouched.
-const VERSION='3.0.0';
+const VERSION='3.0.1';
 const CACHE_NAME='my-starlog-spwn-'+encodeURIComponent(self.registration.scope)+'-'+VERSION;
 const ASSETS=['./','./index.html','./app.js?v='+VERSION,'./player-autofill.js?v='+VERSION,'./style.css?v='+VERSION,'./journal-data.js?v='+VERSION,'./journal-ui.css?v='+VERSION,'./elo-notes.js?v='+VERSION,'./manifest.webmanifest'];
 const assetURLs=new Set(ASSETS.map(p=>new URL(p,self.registration.scope).href));
