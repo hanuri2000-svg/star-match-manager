@@ -16,7 +16,7 @@ DAY='2026-12-31'
 
 def journal():
     row={'id':'manual-one','date':DAY,'type':'스폰','opponent':'직접 상대','race':'Z','myRace':'P','map':'투혼','result':'W','build':'더블','enemyBuild':'12앞','memo':'직접 쓴 복기 메모','tags':'정찰','star':True}
-    return {'version':1,'matches':[row,{**row,'id':'manual-two','opponent':'두번째 상대','result':'L','race':'T','type':'래더'},
+    return {'version':1,'matches':[row,{**row,'id':'manual-two','opponent':'두번째 상대','result':'L','race':'T','type':'래더','memo':'다른 경기 메모'},
         {**row,'id':'automatic-old','opponent':'숨겨야 할 자동 상대','source':'eloboard','memo':'원본 보존 메모'}],
         'trash':[], 'settings':{'name':'최도랑','race':'P','maps':['투혼'],'builds':['더블']},'lastBackup':None}
 
@@ -87,7 +87,7 @@ async def check_viewport(browser,origin,label,width,height,touch):
         assert '3전 2승 1패' in await page.locator('[data-date="2026-12-31"][data-act="schedule-date"]').inner_text()
         await page.locator('[data-open-search]').click()
         await page.locator('[data-integrated-search-input]').fill('직접 쓴 복기 메모')
-        await page.locator('[data-search-result]').first.wait_for()
+        await page.locator('[data-search-result]').filter(has_text='직접 상대').wait_for()
         assert await page.locator('[data-search-result]').count()==1
         await page.locator('[data-search-result]').click()
         await frame.locator('#records.active [data-manual-record="manual-one"]').wait_for()
