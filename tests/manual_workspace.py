@@ -105,6 +105,8 @@ async def check_viewport(browser,origin,label,width,height,touch):
         assert await frame.locator('.metrics .metric').count()==4
         assert '3경기' in await frame.locator('.metrics .metric').first.inner_text()
         assert await frame.locator('.race-summary-card').count()==3
+        race_fit=await frame.locator('.race-summary-card').last.evaluate('(el)=>({bottom:el.getBoundingClientRect().bottom,limit:el.closest(".race-summary").getBoundingClientRect().bottom})')
+        assert race_fit['bottom']<=race_fit['limit']+1,race_fit
         journal_fit=await frame.locator('html').evaluate('(el)=>({height:innerHeight,doc:el.scrollHeight})')
         assert journal_fit['doc']<=journal_fit['height']+1,journal_fit
         journal_bottom=await frame.locator('.home-statistics').evaluate('(el)=>el.getBoundingClientRect().bottom')

@@ -84,3 +84,10 @@ html.journal-embedded body{display:flex!important;flex-direction:column!importan
 .journal-embedded .section-top{margin:0!important}
 .journal-embedded #home.active{grid-template-rows:36px 72px 84px minmax(0,1fr) minmax(0,1fr)!important}
 @media(max-width:600px){.journal-embedded #home.active{grid-template-rows:34px 120px 78px minmax(0,1fr) minmax(0,1fr)!important}}
+.journal-embedded .race-summary{margin:0!important}
+.journal-embedded .race-summary-card{gap:0!important;line-height:1.4!important}
+.journal-embedded .panel-title h3{line-height:1.4!important}
+.journal-embedded .home-statistics .panel{margin:0!important}
+.journal-embedded #home.active{grid-template-rows:36px 72px 88px minmax(0,1fr) minmax(0,1fr)!important}
+.journal-embedded td,.journal-embedded td b{color:#69546f!important}
+@media(max-width:600px){.journal-embedded #home.active{grid-template-rows:34px 120px 80px minmax(0,1fr) minmax(0,1fr)!important}}
