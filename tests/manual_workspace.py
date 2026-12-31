@@ -61,6 +61,15 @@ async def check_viewport(browser,origin,label,width,height,touch):
         await page.locator('#schedule-title').fill('입력 중인 일정 유지')
         await page.evaluate("window.dispatchEvent(new Event('dorang:schedule-play-updated'))")
         assert await page.locator('#schedule-title').input_value()=='입력 중인 일정 유지'
+        race_colors=await page.locator('.spawn-race-card').evaluate_all("nodes=>nodes.map(n=>({text:getComputedStyle(n.querySelector('b')).color,background:getComputedStyle(n).backgroundColor}))")
+        import re
+        def luminance(rgb):
+            values=[int(v)/255 for v in re.findall(r'\d+',rgb)[:3]]
+            values=[v/12.92 if v<=.04045 else ((v+.055)/1.055)**2.4 for v in values]
+            return sum(v*w for v,w in zip(values,[.2126,.7152,.0722]))
+        for colors in race_colors:
+            light,dark=sorted([luminance(colors['text']),luminance(colors['background'])],reverse=True)
+            assert (light+.05)/(dark+.05)>=4.5,colors
         await page.screenshot(path=str(OUTPUT/f'{label}-schedule.png'),full_page=True)
         await page.locator('[data-journal-new]').click()
         frame=page.frame_locator('[data-spwn-native-host] iframe')

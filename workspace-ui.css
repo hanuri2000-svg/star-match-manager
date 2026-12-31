@@ -103,3 +103,10 @@ html body:not(.broadcast-only) .integrated-search-dialog,html body:not(.broadcas
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
 html body:not(.broadcast-only) #app>.head .actions .screen-mode-controls button[aria-checked=true]{background:#e0ebdf!important;color:#2c5f3d!important;border-color:#b8cfb2!important}
+/* Remove legacy decoration and keep race totals readable on their white cards. */
+html body:not(.broadcast-only) #app>.app-tabs button{flex:0 0 auto!important}
+html body:not(.broadcast-only) #app .spawn-race-card,html body:not(.broadcast-only) #app .spawn-race-card :is(span,b){color:#314b38!important;-webkit-text-fill-color:#314b38!important}
+html body:not(.broadcast-only) #app .spawn-day-summary>small{display:block!important}
+html body:not(.broadcast-only) #app :is(.schedule-toolbar,.calendar,.schedule-editor)::after,html body:not(.broadcast-only) #app .schedule-toolbar h2::after,html body:not(.broadcast-only) #app .head .eyebrow::before{content:none!important;display:none!important}
+html body:not(.broadcast-only) #app .spwn-note-bar span{color:#71816a!important;font-size:12px!important}
+html body:not(.broadcast-only) #app :is(.agenda-user,.calendar-event.type-etc){background:#edf2e8!important;color:#4e6947!important}

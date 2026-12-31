@@ -615,7 +615,7 @@ render=function(){
     if(broadcastTab)broadcastTab.insertAdjacentHTML('beforebegin',button);else nav.insertAdjacentHTML('beforeend',button);
   }
   if(footer){
-    const content=s.activeTab==='spwn'?`<div class="spwn-note-shell"><div class="spwn-note-bar"><div><strong>스폰노트</strong><span>마이 스타로그 · 기존 기록 자동 가져오기</span></div></div><div class="spwn-native-host" data-spwn-native-host aria-label="스폰노트"></div></div>`:'';
+    const content=s.activeTab==='spwn'?`<div class="spwn-note-shell"><div class="spwn-note-bar"><div><strong>스폰노트</strong><span>직접 기록 · 전적 분석 · 복기</span></div></div><div class="spwn-native-host" data-spwn-native-host aria-label="스폰노트"></div></div>`:'';
     footer.insertAdjacentHTML('beforebegin',`<div class="tab-view spwn-note-view" style="display:${s.activeTab==='spwn'?'block':'none'}">${content}</div>`);
     if(s.activeTab==='spwn'){
       document.querySelectorAll('.tab-view:not(.spwn-note-view)').forEach(v=>v.style.display='none');
@@ -814,7 +814,7 @@ function refreshSchedulePlayView(){
   document.querySelectorAll('.calendar-day[data-date]').forEach(cell=>{
     const events=cell.querySelector('.calendar-events'),stats=scheduleSpawnStats(cell.dataset.date);
     events?.querySelector('.calendar-spawn-summary')?.remove();
-    if(events&&stats.hasRecords)events.insertAdjacentHTML('afterbegin',`<span class="calendar-spawn-summary">🎮 ${esc(scheduleSpawnText(stats))}</span>`);
+    if(events&&stats.hasRecords)events.insertAdjacentHTML('afterbegin',`<span class="calendar-spawn-summary">${esc(scheduleSpawnText(stats))}</span>`);
   });
   const agenda=document.querySelector('.schedule-agenda');
   if(agenda)agenda.outerHTML=scheduleAgenda(scheduleMonthData());
