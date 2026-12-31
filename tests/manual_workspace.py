@@ -63,6 +63,8 @@ async def check_viewport(browser,origin,label,width,height,touch):
         assert size['scroll']<=size['w']+1,size
         assert size['left']>=-1 and size['right']<=size['w']+1,size
         assert size['headTop']>=0,size
+        header_height=await page.locator('#app>.head').evaluate('(el)=>el.getBoundingClientRect().height')
+        assert header_height<=55,header_height
         assert await page.locator('#schedule-title').is_visible()
         await page.locator('#schedule-title').fill('입력 중인 일정 유지')
         await page.evaluate("window.dispatchEvent(new Event('dorang:schedule-play-updated'))")

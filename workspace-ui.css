@@ -257,3 +257,6 @@ html body:not(.broadcast-only) #app .workspace-utility-items .screen-mode-contro
  html body:not(.broadcast-only) #app .schedule-detail [data-schedule-play-details]{flex:1!important}
  html body:not(.broadcast-only) #app .backup-details summary>span{display:none!important}
 }
+/* Retire the old character slot so it cannot keep an invisible tall header. */
+html body:not(.broadcast-only) #app>.head>div:first-child{min-height:0!important;height:auto!important;padding:0!important}
+html body:not(.broadcast-only) #app .spawn-day-summary.has-records{background:#fbf6fb!important;border-color:#e8dbe9!important}
