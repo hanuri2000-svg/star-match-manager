@@ -1,7 +1,8 @@
 /* 저장된 일정·선수·전적과 통합페이지 메뉴 검색 */
 (function(global){
   'use strict';
-  const LABELS={all:'전체',schedule:'일정',player:'선수',record:'스폰 전적',prediction:'맞혀도랑',match:'대진',menu:'메뉴'};
+  const journal=global.JournalData||(typeof require==='function'?require('./starlog/journal-data.js'):null);
+  const LABELS={all:'전체',schedule:'일정',record:'스폰 전적',prediction:'맞혀도랑',match:'대진',menu:'메뉴'};
   const normalize=value=>String(value??'').normalize('NFKC').toLowerCase().replace(/[\s./:\-]+/g,'');
   const initials=value=>Array.from(String(value??'')).map(char=>{const n=char.charCodeAt(0)-0xac00;return n>=0&&n<11172?'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'[Math.floor(n/588)]:char}).join('');
   const list=value=>Array.isArray(value)?value.filter(item=>item&&typeof item==='object'):[];
@@ -18,14 +19,10 @@
       if(!item.title||!/^\d{4}-\d{2}-\d{2}$/.test(item.date||''))continue;
       add('schedule',String(item.title),text(item.date,item.time,item.done?'완료':'예정',item.note),item.type,{kind:'schedule',id:item.id,date:item.date},item.date);
     }
-    const seen=new Set();
-    for(const item of list(players)){
-      const key=normalize(item.name);if(!key||seen.has(key)||item.active===false)continue;seen.add(key);
-      add('player',String(item.name),text(item.tier,race(item.race)),text(...(Array.isArray(item.aliases)?item.aliases:[])),{kind:'player',name:item.name});
-    }
     for(const item of list(records)){
-      const id=Number(item.id);if(!Number.isFinite(id)||id<=0)continue;
-      add('record',text(item.result||'경기',item.opponent?'vs '+item.opponent:'상대 미상'),text(item.date,item.map,item.tier,race(item.race),item.myBuild,item.enemyBuild,item.cause,item.note,item.feedback).slice(0,300),text(item.opponent,item.myBuild,item.enemyBuild,item.cause,item.note,item.feedback,item.eloMemo,item.eloMatchType),{kind:'record',id},item.date||'');
+      const id=String(item.id||'');if(!id)continue;
+      if(journal&&!journal.isManualRecord(item))continue;
+      add('record',text(item.result||'경기',item.opponent?'vs '+item.opponent:'상대 미상'),text(item.date,item.map,item.tier,race(item.race),item.myBuild,item.enemyBuild,item.cause,item.note,item.memo,item.feedback).slice(0,300),text(item.opponent,item.myBuild,item.enemyBuild,item.cause,item.note,item.feedback,item.memo,item.tags),{kind:'record',id},item.date||'');
     }
     list(prediction.matches).forEach((item,index)=>{
       add('prediction',`${item.p1||'선수 미정'} vs ${item.p2||'선수 미정'}`,text(prediction.tournament,`${index+1}경기`,item.tier1,item.tier2,item.winner?'결과 등록':'예측'),text(prediction.teamA,prediction.teamB,race(item.race1),race(item.race2),...(Array.isArray(prediction.participants)?prediction.participants:[])),{kind:'prediction',index,p1:item.p1,p2:item.p2});
@@ -64,7 +61,7 @@
     return {main:memory.main||read('star-match-manager-v1',{}),players:memory.players||Object.values(global.HARINA_PLAYER_DIRECTORY||{}),records:(global.SpawnScheduleStats?.readRecords(localStorage)||read('spawnNote.records.v1',read('newcatsleSpawnNote.records.v1',[]))).map(m=>({...m,myBuild:m.build??m.myBuild,note:m.memo??m.note})),prediction:read('starPredictionManager_v31',{})};
   }
   const overlay=doc.createElement('div');overlay.className='integrated-search-overlay';overlay.hidden=true;
-  overlay.innerHTML=`<section class="integrated-search-dialog" role="dialog" aria-modal="true" aria-labelledby="integrated-search-title"><header><h2 id="integrated-search-title">통합 검색</h2><button type="button" class="secondary" data-search-close aria-label="통합 검색 닫기">닫기</button></header><label class="integrated-search-field"><span>찾고 싶은 내용</span><input type="search" data-integrated-search-input maxlength="100" autocomplete="off" placeholder="이름·초성·날짜·맵·메모 검색"></label><p class="integrated-search-help">일정·선수·이 기기에 저장된 전적을 검색해. 날짜는 2026-10-03처럼 입력해.</p><div class="integrated-search-filters" role="group" aria-label="검색 범위">${Object.entries(LABELS).map(([key,label])=>`<button type="button" data-search-kind="${key}" aria-pressed="${key==='all'}">${label}<span></span></button>`).join('')}</div><p class="integrated-search-status" role="status" aria-live="polite"></p><div class="integrated-search-results" aria-label="검색 결과"></div></section>`;
+  overlay.innerHTML=`<section class="integrated-search-dialog" role="dialog" aria-modal="true" aria-labelledby="integrated-search-title"><header><h2 id="integrated-search-title">통합 검색</h2><button type="button" class="secondary" data-search-close aria-label="통합 검색 닫기">닫기</button></header><label class="integrated-search-field"><span>찾고 싶은 내용</span><input type="search" data-integrated-search-input maxlength="100" autocomplete="off" placeholder="이름·초성·날짜·맵·메모 검색"></label><p class="integrated-search-help">일정과 직접 작성한 경기 기록을 검색합니다. 날짜는 2026-10-03처럼 입력해.</p><div class="integrated-search-filters" role="group" aria-label="검색 범위">${Object.entries(LABELS).map(([key,label])=>`<button type="button" data-search-kind="${key}" aria-pressed="${key==='all'}">${label}<span></span></button>`).join('')}</div><p class="integrated-search-status" role="status" aria-live="polite"></p><div class="integrated-search-results" aria-label="검색 결과"></div></section>`;
   doc.body.appendChild(overlay);
   const input=overlay.querySelector('input'),results=overlay.querySelector('.integrated-search-results'),status=overlay.querySelector('.integrated-search-status');
   function installButton(){
@@ -109,6 +106,8 @@
       let node;
       if(target.kind==='record'){
         const host=doc.querySelector('[data-spwn-native-host]');
+        const frame=host?.querySelector('iframe');
+        if(frame?.contentWindow?.openSearchRecord){frame.contentWindow.openSearchRecord(target.id);return;}
         if(host?.shadowRoot&&global.SpwnNative?.openSearchRecord){global.SpwnNative.openSearchRecord(target.id);return;}
       }else if(target.kind==='prediction'){
         const host=doc.querySelector('[data-prediction-native-host]');
@@ -118,7 +117,6 @@
           focusTarget(host);return;
         }
       }else if(target.kind==='schedule')node=Array.from(doc.querySelectorAll('.schedule-list-item')).find(item=>String(item.querySelector('[data-act="schedule-edit"]')?.dataset.id)===String(target.id))||doc.querySelector('.schedule-detail');
-      else if(target.kind==='player')node=Array.from(doc.querySelectorAll('.native-tier-player')).find(item=>item.querySelector('strong')?.textContent===target.name)||doc.querySelector('.native-tier-panel');
       else if(target.kind==='match')node=Array.from(doc.querySelectorAll('.match')).find(item=>String(item.dataset.id)===String(target.id));
       else if(target.section){
         node=doc.querySelector(target.section==='backup'?'.backup-details':target.section==='notification'?'.notification-details':'[data-schedule-sync]');

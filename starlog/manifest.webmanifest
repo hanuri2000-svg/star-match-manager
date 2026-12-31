@@ -1,11 +1,11 @@
 {
-  "name": "마이 스타로그",
-  "short_name": "스타로그",
+  "name": "도랑이 스폰노트",
+  "short_name": "스폰노트",
   "description": "스폰·래더·연습·CK까지, 스타크래프트 경기 기록장",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#faf8fd",
-  "theme_color": "#eee6ff"
+  "background_color": "#f3f4f0",
+  "theme_color": "#2d6b60"
 }
