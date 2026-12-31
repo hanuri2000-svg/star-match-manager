@@ -52,6 +52,9 @@ html body:not(.broadcast-only) #app .calendar-day.selected{background:#f1e5f3!im
 html body:not(.broadcast-only) #app .calendar-number{font-size:14px!important;font-weight:650!important;line-height:1.5!important}
 html body:not(.broadcast-only) #app .calendar-day:nth-child(7n+1) .calendar-number{color:#b44e4e!important;-webkit-text-fill-color:#b44e4e!important}
 html body:not(.broadcast-only) #app .calendar-day:nth-child(7n) .calendar-number{color:#39719b!important;-webkit-text-fill-color:#39719b!important}
+/* 공휴일인 토요일에도 날짜와 공휴일 이름은 같은 로즈색으로 표시한다. */
+html body:not(.broadcast-only) #app .calendar-grid .calendar-day.holiday :is(.calendar-number,.calendar-holiday){color:#a23e65!important;-webkit-text-fill-color:currentColor!important}
+html body:not(.broadcast-only) #app .calendar-holiday{max-width:100%;margin-left:0}
 html body:not(.broadcast-only) #app .calendar-events{display:grid;gap:3px;margin-top:5px;min-width:0}
 html body:not(.broadcast-only) #app .calendar-spawn-summary{display:block;padding:2px 4px;font-size:11px!important;line-height:1.45;color:#76547d!important;background:#f0e7f3!important;border:0!important;border-radius:3px!important;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 html body:not(.broadcast-only) #app .calendar-event{font-size:11px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:3px!important}

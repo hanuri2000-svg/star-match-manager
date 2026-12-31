@@ -14,6 +14,43 @@ OUTPUT=ROOT/'test-results'/'schedule-play-smoke'
 KEY='my-starlog-dorang-v1'
 DAY='2026-12-31'
 
+async def check_2027_holidays(page, mobile):
+    # The fixture clock is on 2026-12-31. Use the actual month and day controls.
+    await page.locator('.backup-details').evaluate('el => el.open = false')
+    await page.locator('[data-act="schedule-today"]').click()
+    next_month = page.locator('[data-act="schedule-next"]')
+    for _ in range(5):
+        await next_month.click()
+    for month, days in [
+        ('05', [('01', '노동절'), ('03', '노동절 대체공휴일')]),
+        ('06', [('06', '현충일'), ('07', None)]),
+        ('07', [('17', '제헌절'), ('19', '제헌절 대체공휴일')]),
+    ]:
+        if month != '05':
+            await next_month.click()
+        for day, name in days:
+            date = f'2027-{month}-{day}'
+            cell = page.locator(f'.calendar-day[data-date="{date}"]')
+            labels = [name] if name else []
+            assert await cell.locator('.calendar-holiday').all_text_contents() == labels, date
+            await cell.click()
+            detail = page.locator('.schedule-detail')
+            assert await detail.is_visible(), date
+            assert await detail.locator('.holiday-detail b').all_text_contents() == labels, date
+            if mobile:
+                await page.locator('[data-workspace-panel="calendar"]').click()
+            classes = (await cell.get_attribute('class')).split()
+            assert 'selected' in classes and ('holiday' in classes) == bool(name), date
+            colors = await cell.locator('.calendar-number,.calendar-holiday').evaluate_all(
+                'els => els.map(el => getComputedStyle(el).webkitTextFillColor || getComputedStyle(el).color)')
+            # The 14th is a regular weekday in each of these three months.
+            plain = page.locator(f'.calendar-day[data-date="2027-{month}-14"] .calendar-number')
+            normal = await plain.evaluate('el => getComputedStyle(el).webkitTextFillColor || getComputedStyle(el).color')
+            if name:
+                assert len(colors) == 2 and colors[0] == colors[1] != normal, (date, colors)
+            else:
+                assert colors == [normal], (date, colors)
+
 def journal():
     row={'id':'manual-one','date':DAY,'type':'스폰','opponent':'직접 상대','race':'Z','myRace':'P','map':'투혼','result':'W','build':'더블','enemyBuild':'12앞','memo':'직접 쓴 복기 메모','tags':'정찰','star':True}
     return {'version':1,'matches':[row,{**row,'id':'manual-two','opponent':'두번째 상대','result':'L','race':'T','type':'래더','memo':'다른 경기 메모'},
@@ -146,6 +183,8 @@ async def check_viewport(browser,origin,label,width,height,touch):
         data=json.loads(content['data'][KEY])
         assert any(row['id']=='automatic-old' for row in data['matches'])
         assert any(row.get('memo')=='새 경기 복기 내용' for row in data['matches'])
+        if label in ('desktop', 'phone', 'iphone-webkit'):
+            await check_2027_holidays(page, width <= 760)
         assert not [url for url in requests if '/api/elo/' in url or 'eloboard.' in url or 'api-channel.sooplive' in url],requests
         assert not errors,errors
         return {'label':label,'width':width,'height':height,'manualRecords':3,'eloRequests':0,'errors':errors}
