@@ -61,6 +61,8 @@ async def check_viewport(browser,origin,label,width,height,touch):
         await page.locator('#schedule-title').fill('입력 중인 일정 유지')
         await page.evaluate("window.dispatchEvent(new Event('dorang:schedule-play-updated'))")
         assert await page.locator('#schedule-title').input_value()=='입력 중인 일정 유지'
+        label_heights=await page.locator('.spawn-race-card span').evaluate_all('nodes=>nodes.map(node=>node.getBoundingClientRect().height)')
+        assert all(height<30 for height in label_heights),label_heights
         race_colors=await page.locator('.spawn-race-card').evaluate_all("nodes=>nodes.map(n=>({text:getComputedStyle(n.querySelector('b')).color,background:getComputedStyle(n).backgroundColor}))")
         import re
         def luminance(rgb):

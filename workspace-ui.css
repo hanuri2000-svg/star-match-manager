@@ -116,3 +116,7 @@ html body:not(.broadcast-only) #app :is(.agenda-user,.calendar-event.type-etc){b
  html body.journal-editor-active:not(.broadcast-only) #app .spwn-note-shell{height:100dvh!important;min-height:0!important;border:0!important;border-radius:0!important}
  body.journal-editor-active .spwn-note-bar{display:none!important}
 }
+/* Stack the race name and result on narrow calendar detail cards. */
+html body:not(.broadcast-only) #app .spawn-race-card{grid-template-columns:minmax(0,1fr)!important}
+html body:not(.broadcast-only) #app .schedule-bottom-layout{align-items:start!important}
+html body:not(.broadcast-only) #app>footer::before,html body:not(.broadcast-only) #app>footer::after{content:none!important;display:none!important}
